@@ -1,24 +1,24 @@
 # HobbyHive
 
-HobbyHive este o aplicație mobilă pentru cei care caută parteneri de sport. De exemplu, dacă îți mai trebuie doi jucători pentru un meci de baschet, poți publica locul, ora și nivelul de experiență dorit. Ceilalți utilizatori se pot înscrie și îți pot scrie direct din anunț.
+HobbyHive is a mobile app for finding people to play sports with. If you need two more players for a basketball game, you can post the time, location, and preferred skill level. Other players can join the game or message you directly from the post.
 
-Activitățile disponibile sunt fotbal, baschet, tenis, tenis de masă, fitness și ciclism. Lista se află în [sports.js](app/constants/sports.js).
+The app supports football, basketball, tennis, table tennis, gym workouts, and cycling. You can edit the list in [sports.js](app/constants/sports.js).
 
-## Cum funcționează
+## Features
 
-| Ecran | Ce poți face |
+| Screen | What you can do |
 | --- | --- |
-| **Sign Up / Login** | Creezi un cont sau te autentifici cu e-mail și parolă. După înregistrare, aplicația te trimite la completarea profilului. |
-| **Profile** | Editezi fotografia, numele, localitatea, naționalitatea, telefonul, descrierea și hobby-urile. |
-| **Publish** | Alegi sportul, numărul de locuri, nivelul tău și al participanților, locul, data și intervalul orar. Poți adăuga detalii. |
-| **Search** | Vezi anunțurile celorlalți și locurile disponibile. Deschizi un anunț pentru a contacta organizatorul sau a te înscrie cu **Apply**. |
-| **My Posts** | Editezi sau ștergi anunțurile proprii, vezi lista de participanți, le scrii sau îi scoți de pe listă. |
-| **Applied Posts** | Vezi activitățile la care te-ai înscris, contactezi organizatorul sau îți retragi înscrierea cu **Cancel**. |
-| **Messages** | Deschizi conversațiile individuale și schimbi mesaje în timp real. |
+| **Sign Up / Login** | Create an account or sign in with your email and password. After registration, the app takes you to the profile editor. |
+| **Profile** | Update your photo, name, location, nationality, phone number, bio, and hobbies. |
+| **Publish** | Choose a sport, the number of open spots, your skill level, and the preferred skill level for participants. Add a location, date, start and end times, and any extra details. |
+| **Search** | Browse other people's posts and see how many spots are left. Open a post to message the organizer or tap **Apply** to join. |
+| **My Posts** | Edit or delete your posts, view participants, message them, or remove them from an activity. |
+| **Applied Posts** | Review activities you've joined, contact the organizer, or tap **Cancel** to withdraw. |
+| **Messages** | Open one-on-one conversations and exchange messages in real time. |
 
-## Pornire locală
+## Getting started
 
-Proiectul folosește **Expo SDK 48**, **React Native 0.71.7**, **React 18**, **Expo Router 1** și **Firebase 9**. Ai nevoie de Git, Node.js și npm. Instalarea a fost verificată cu Node.js 24.22.3 și npm 11.19.1.
+HobbyHive uses **Expo SDK 48**, **React Native 0.71.7**, **React 18**, **Expo Router 1**, and **Firebase 9**. You'll need Git, Node.js, and npm. Dependency installation was verified with Node.js 24.22.3 and npm 11.19.1.
 
 ```sh
 git clone https://github.com/eduard2276/HobbyHive.git
@@ -26,49 +26,51 @@ cd HobbyHive
 npm ci
 ```
 
-### Configurarea Firebase
+### Configure Firebase
 
-Aplicația se conectează direct la proiectul configurat în [app/hook/firebase.js](app/hook/firebase.js). Pentru teste izolate, folosește un proiect Firebase de dezvoltare.
+The app connects directly to the Firebase project specified in [app/hook/firebase.js](app/hook/firebase.js). Use a separate development project to keep test data isolated.
 
-1. În Firebase Console, înregistrează o aplicație web pentru a obține configurația SDK-ului JavaScript.
-2. Activează **Authentication → Email/Password**, creează o instanță **Realtime Database** și configurează **Cloud Storage**.
-3. Înlocuiește local obiectul `firebaseConfig` cu valorile proiectului tău. Include `databaseURL` din pagina Realtime Database și `storageBucket` din Storage.
-4. Configurează regulile de acces înainte de a folosi date reale. Repository-ul nu include reguli Firebase. Verifică în special accesul la conversații și permisiunile de actualizare a înscrierilor.
+1. In the Firebase console, register a web app to get the JavaScript SDK configuration.
+2. Enable **Email/Password** sign-in under **Authentication**, create a **Realtime Database** instance, and set up **Cloud Storage**.
+3. In your local copy of `app/hook/firebase.js`, replace `firebaseConfig` with your project's configuration. Include the `databaseURL` from Realtime Database and the `storageBucket` from Storage.
+4. Set up security rules before using real data. The repository does not include Firebase rules. Pay particular attention to who can read conversations and update activity sign-ups.
 
-### Lansare
+### Run the app
+
+Run the following command to start the Expo development server.
 
 ```sh
 npm start
 ```
 
-Comanda pornește serverul de dezvoltare Expo. Pentru lansare directă, alege comanda potrivită mediului tău.
+You can also launch a specific platform directly.
 
-| Comandă | Mediu |
+| Command | Environment |
 | --- | --- |
-| `npm run android` | Emulator Android pornit sau dispozitiv conectat prin ADB |
-| `npm run ios` | Simulator iOS pe macOS cu Xcode |
-| `npm run web` | Browser, prin Metro |
+| `npm run android` | Running Android emulator or device connected via ADB |
+| `npm run ios` | iOS Simulator on macOS with Xcode |
+| `npm run web` | Web browser using Metro |
 
-Pentru o verificare rapidă în browser, rulează `npm run web` și deschide adresa afișată de Expo. Din ecranul inițial, **Sign Up** deschide formularul **Create Account**, iar **Login** deschide **Welcome back.**
+For a quick browser check, run `npm run web` and open the URL printed by Expo. From the welcome screen, select **Sign Up** to open the **Create Account** form or **Login** to open the **Welcome back.** form.
 
-SDK 48 necesită un client compatibil. Pentru Android, verifică [versiunile Expo Go](https://expo.dev/go). Expo semnalează că se așteaptă la React Native `0.71.14`, în timp ce proiectul fixează `0.71.7`.
+SDK 48 requires a compatible client. For Android, check the [available Expo Go versions](https://expo.dev/go). Expo reports a dependency warning because it expects React Native `0.71.14` and the project pins `0.71.7`.
 
-## Verificare cu două conturi
+## Manual test with two accounts
 
-1. Creează două conturi de test în același proiect Firebase. Adaugă o fotografie fiecărui profil, deoarece mai multe ecrane solicită direct fișierul din Storage.
-2. Din primul cont, publică o activitate cu două locuri. Verifică anunțul în **My Posts**. Propriile anunțuri sunt ascunse în **Search**.
-3. Din al doilea cont, deschide anunțul în **Search**, apasă **Apply** și verifică **Applied Posts**. Trimite un mesaj organizatorului.
-4. Din primul cont, verifică lista de participanți și conversația din **Messages**. Revino în al doilea cont și apasă **Cancel**. Verifică din nou lista organizatorului.
+1. Create two test accounts in the same Firebase project. Add a profile photo to each account because several screens request the image directly from Storage.
+2. With the first account, publish an activity with two open spots. Check that it appears under **My Posts**. **Search** hides your own posts.
+3. With the second account, open the activity in **Search**, tap **Apply**, and check **Applied Posts**. Send the organizer a message.
+4. With the first account, check the participant list and the conversation in **Messages**. Switch back to the second account and tap **Cancel**. Confirm that the second account disappears from the organizer's participant list.
 
-## Organizarea codului și a datelor
+## Code and data
 
-- [app/(Screens)](app/%28Screens%29/) conține ecranele de autentificare și fluxurile principale. [app/index.js](app/index.js) afișează ecranul de pornire.
-- [app/components](app/components/) conține formularele, cardurile de activități, navigarea și componentele de profil.
-- [firebaseUtils.js](app/utils/firebaseUtils.js) gestionează Realtime Database. Anunțurile sunt salvate atât în `posts/{postId}`, cât și în `users/{uid}/posts/{postId}`. Înscrierile apar în `postsApplied` la utilizator și în `appliedUsers` la anunț. Conversațiile folosesc `chats` și `messages`.
-- [firestoreUtils.js](app/utils/firestoreUtils.js) încarcă și citește fotografiile din **Cloud Storage** la calea `{uid}.jpg`.
+- [app/(Screens)](app/%28Screens%29/) contains the authentication screens and main app flows. [app/index.js](app/index.js) renders the welcome screen.
+- [app/components](app/components/) contains forms, activity cards, navigation controls, and profile components.
+- [firebaseUtils.js](app/utils/firebaseUtils.js) manages Realtime Database operations. Each post is stored at both `posts/{postId}` and `users/{uid}/posts/{postId}`. Joining an activity updates the user's `postsApplied` and the post's `appliedUsers`. Conversations use the `chats` and `messages` paths.
+- [firestoreUtils.js](app/utils/firestoreUtils.js) uploads and retrieves profile photos from **Cloud Storage** at `{uid}.jpg`.
 
-## Limitări cunoscute
+## Known limitations
 
-- **Search** exclude anunțurile proprii și pe cele cu zero locuri disponibile. Câmpul de căutare și filtrele din interfață nu restrâng încă rezultatele.
-- **Conversația GPT** folosește modelul retras `text-davinci-003` în [queryApi.js](app/utils/queryApi.js). Pentru reactivare, apelul trebuie mutat pe un server cu un model disponibil. Revocă orice cheie secretă publicată anterior și păstrează noua cheie exclusiv pe server.
-- Proiectul nu definește un script `npm test`. Scenariul cu două conturi permite verificarea manuală a fluxului principal.
+- **Search** hides your own posts and activities with no open spots. The search field and filter controls do not yet narrow the results.
+- **GPT chat** relies on the retired `text-davinci-003` model in [queryApi.js](app/utils/queryApi.js). To restore this feature, move the API call to a server and use a supported model. Revoke any previously exposed API key and keep its replacement on the server.
+- The project has no `npm test` script. Use the two-account walkthrough above to check the main workflow manually.
